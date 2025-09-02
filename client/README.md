@@ -1,70 +1,148 @@
-# Getting Started with Create React App
+Customer Management Application
+Table of Contents
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+1. Introduction
 
-## Available Scripts
+2. Tech Stack
 
-In the project directory, you can run:
+3. Project Structure
 
-### `npm start`
+4. Installation
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+5. Backend API
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+6. Frontend Features
 
-### `npm test`
+7. Usage
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Introduction
 
-### `npm run build`
+This is a full-stack Customer Management application that allows users to manage customer information and multiple addresses. Users can perform CRUD operations for both customers and addresses, search and filter data, and navigate easily between pages.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+The project is designed to showcase proficiency in React JS (with React Router), Node.js with Express.js, and SQLite.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Tech Stack
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+Frontend: React JS, React Router
 
-### `npm run eject`
+Backend: Node.js, Express.js
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Database: SQLite
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+Other Libraries: cors (backend), Bootstrap (optional for UI styling)
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Project Structure
+customer-management-app/
+├── client/         # React frontend
+│   ├── src/
+│   │   ├── components/
+│   │   │   ├── CustomerList.js
+│   │   │   ├── CustomerForm.js
+│   │   │   ├── AddressList.js
+│   │   │   └── AddressForm.js
+│   │   ├── pages/
+│   │   │   ├── CustomerListPage.js
+│   │   │   ├── CustomerFormPage.js
+│   │   │   └── CustomerDetailPage.js
+│   │   ├── styles/
+│   │   │   ├── globals.css
+│   │   │   └── components.css
+│   │   ├── App.js
+│   │   └── index.js
+├── server/         # Node.js backend
+│   ├── index.js
+│   └── customerManagement.db
+└── README.md
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Installation
+Backend
 
-## Learn More
+Navigate to the server folder:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+cd server
 
-To learn React, check out the [React documentation](https://reactjs.org/).
 
-### Code Splitting
+Install dependencies:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+npm install express sqlite3 cors
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Run the server:
 
-### Making a Progressive Web App
+node index.js
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
 
-### Advanced Configuration
+Server will run on http://localhost:8000.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+Frontend
 
-### Deployment
+Navigate to the client folder:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+cd client
 
-### `npm run build` fails to minify
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Install dependencies:
+
+npm install react-router-dom
+
+
+Run the frontend:
+
+npm start
+
+
+Frontend will run on http://localhost:3000.
+
+Backend API
+Customers
+Method	Endpoint	Description
+POST	/api/customers	Create a new customer
+GET	/api/customers	Get all customers (supports search_q)
+GET	/api/customers/:id	Get single customer details
+PUT	/api/customers/:id	Update a customer
+DELETE	/api/customers/:id	Delete a customer
+Addresses
+Method	Endpoint	Description
+POST	/api/customers/:id/addresses	Add a new address for a customer
+GET	/api/customers/:id/addresses	Get all addresses of a customer
+PUT	/api/addresses/:addressId	Update a specific address
+DELETE	/api/addresses/:addressId	Delete a specific address
+Frontend Features
+
+Customer Management
+
+Add, edit, view, and delete customer records
+
+Search by first name or last name
+
+Address Management
+
+Add, edit, and delete multiple addresses for a customer
+
+Navigation
+
+React Router for page navigation between list, form, and detail views
+
+UI
+
+Simple, responsive design using CSS (or Bootstrap is included)
+
+Validation
+
+Client-side input validation in forms
+
+Error Handling
+
+Basic error messages displayed on API failures
+
+Usage
+
+Open http://localhost:3000 in your browser.
+
+Navigate to the Customers List page to see all customers.
+
+Use the Search input to filter by first or last name.
+
+Click Add Customer to create a new customer.
+
+Click Checkout Customer Details to view/edit customer and their addresses.
